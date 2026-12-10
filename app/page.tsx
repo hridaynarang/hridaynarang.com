@@ -151,13 +151,11 @@ export default function Home() {
           <Named href={links.cliqk} mark="/logos/cliqk-ink.png">
             Cliqk
           </Named>
-          , and I worked on Sim-1 at{" "}
-          <A href={links.playerzero}>PlayerZero</A>, building agentic
-          pipelines and an eval harness. I also wrote{" "}
-          <A href="/persona-vectors.pdf">
-            a paper on steering LLM personalities with persona vectors
-          </A>{" "}
-          (AAAI&nbsp;2026 workshop), and built{" "}
+          , and I worked on <A href={links.sim1}>Sim-1</A> at PlayerZero,
+          building agentic pipelines and an eval harness. I also wrote a{" "}
+          <A href="/persona-vectors.pdf">paper</A> on steering LLM
+          personalities with persona vectors (AAAI&nbsp;2026 workshop), and
+          built{" "}
           <Named href={links.presence} mark="/logos/presence-ink.png">
             Presence
           </Named>

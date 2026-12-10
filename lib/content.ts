@@ -15,7 +15,7 @@ export const links = {
   fleetline: "https://fleetline.ai",
   optym: "https://www.optym.com/",
   cliqk: "https://mycliqk.com",
-  playerzero: "https://playerzero.ai",
+  sim1: "https://playerzero.ai/research/sim-1",
   aiSquads: "https://aisquads.org",
   tennis: "https://tennisrecruiting.net/player/overview.asp?id=943264",
 };
