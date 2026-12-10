@@ -149,15 +149,15 @@ export default function Home() {
             of the product as we grew to $2M+ ARR and got acquired by{" "}
             <A href={links.optym}>Optym</A>.
           </span>{" "}
-          Before Fleetline I was at{" "}
-          <Named href={links.cliqk} mark="/logos/cliqk-ink.png">
-            Cliqk
+          I also wrote{" "}
+          <A href="/persona-vectors.pdf">
+            a paper on steering LLM personalities with persona vectors
+          </A>{" "}
+          (AAAI&nbsp;2026 workshop), and built{" "}
+          <Named href={links.presence} mark="/logos/presence-ink.png">
+            Presence
           </Named>
-          , and I taught a cohort at{" "}
-          <Named href={links.aiSquads} mark="/logos/aisquads-ink.png">
-            AI Squads
-          </Named>
-          .
+          , where we made custom agent harnesses for service businesses.
         </p>
 
         {/*
