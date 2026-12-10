@@ -119,7 +119,7 @@ export default function Home() {
       fills the frame. Each paragraph opens in black and trails off into
       grey, so a skim down the left edge still gets the gist.
     */}
-      <section className="flex flex-1 flex-col justify-center gap-5 px-6 py-5 text-xl leading-[1.27] font-medium tracking-[-0.02em] text-faint sm:px-10">
+      <section className="flex flex-1 flex-col justify-center gap-5 px-6 py-5 text-lg leading-[1.27] font-medium tracking-[-0.02em] text-faint sm:px-10">
         <p>
           <span className="text-fg">
             I&rsquo;m currently nerding out over RL and post-training for
@@ -151,11 +151,11 @@ export default function Home() {
           <Named href={links.cliqk} mark="/logos/cliqk-ink.png">
             Cliqk
           </Named>
-          , and I worked on <A href={links.sim1}>Sim-1</A> at PlayerZero,
-          building agentic pipelines and an eval harness. I also wrote a{" "}
-          <A href="/persona-vectors.pdf">paper</A> on steering LLM
-          personalities with persona vectors (AAAI&nbsp;2026 workshop), and
-          built{" "}
+          , and I worked on <A href={links.sim1}>Sim-1</A>{" "}
+          at PlayerZero, building agentic pipelines and an eval harness. I
+          also wrote a <A href="/persona-vectors.pdf">paper</A>{" "}
+          on steering LLM personalities with persona vectors
+          (AAAI&nbsp;2026 workshop), and built{" "}
           <Named href={links.presence} mark="/logos/presence-ink.png">
             Presence
           </Named>
