@@ -147,7 +147,13 @@ export default function Home() {
             of the product as we grew to $2M+ ARR and got acquired by{" "}
             <A href={links.optym}>Optym</A>.
           </span>{" "}
-          I also wrote{" "}
+          Before that I was at{" "}
+          <Named href={links.cliqk} mark="/logos/cliqk-ink.png">
+            Cliqk
+          </Named>
+          , and I worked on Sim-1 at{" "}
+          <A href={links.playerzero}>PlayerZero</A>, building agentic
+          pipelines and an eval harness. I also wrote{" "}
           <A href="/persona-vectors.pdf">
             a paper on steering LLM personalities with persona vectors
           </A>{" "}
