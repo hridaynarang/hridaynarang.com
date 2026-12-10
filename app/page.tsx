@@ -122,14 +122,11 @@ export default function Home() {
       <section className="flex flex-1 flex-col justify-center gap-5 px-6 py-5 text-xl leading-[1.27] font-medium tracking-[-0.02em] text-faint sm:px-10">
         <p>
           <span className="text-fg">
-            I&rsquo;m currently nerding out over ML for the physical world,
-            especially VLAs for robot learning.
+            I&rsquo;m currently nerding out over RL for LLMs, especially how
+            methods like PPO, GRPO, and DPO actually differ in practice,
           </span>{" "}
-          On the side, I&rsquo;m working on{" "}
-          <Named href={links.presence} mark="/logos/presence-ink.png">
-            Presence
-          </Named>
-          , where we build custom agent harnesses for service businesses.
+          and I&rsquo;m working my way toward physical AI through diffusion
+          policies and robot learning.
         </p>
 
         {/*
