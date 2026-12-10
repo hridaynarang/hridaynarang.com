@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 const DESCRIPTION =
-  "I’m currently nerding out over RL and post-training for LLMs, especially how methods like PPO, GRPO, and DPO actually differ in practice, and I’m working my way toward physical AI through diffusion policies and robot learning. Previously, I was the 3rd engineering hire at Fleetline (YC S25), joined pre-revenue and owned large parts of the product as we grew to $2M+ ARR and got acquired by Optym. I played tennis competitively growing up, including the US Boys National Championships in Kalamazoo in 2025. These days I just play for fun.";
+  "I’m currently nerding out over RL and post-training, especially how methods like PPO, GRPO, and DPO actually differ in practice, and I’m working my way toward physical AI through diffusion policies and robot learning. Previously, I was the 3rd engineering hire at Fleetline (YC S25), joined pre-revenue and owned large parts of the product as we grew to $2M+ ARR and got acquired by Optym. I played tennis competitively growing up, including the US Boys National Championships in Kalamazoo in 2025. These days I just play for fun.";
 
 export const metadata: Metadata = {
   title: "hriday narang",
