@@ -16,6 +16,7 @@ export const links = {
   optym: "https://www.optym.com/",
   cliqk: "https://mycliqk.com",
   sim1: "https://playerzero.ai/research/sim-1",
+  playerzero: "https://playerzero.ai",
   aiSquads: "https://aisquads.org",
   tennis: "https://tennisrecruiting.net/player/overview.asp?id=943264",
 };
