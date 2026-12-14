@@ -152,7 +152,7 @@ export default function Home() {
             Cliqk
           </Named>
           , and I worked on <A href={links.sim1}>Sim-1</A>{" "}
-          at PlayerZero, building agentic pipelines and an eval harness. I
+          at PlayerZero (raised $60M), building agentic pipelines and an eval harness. I
           also wrote a <A href="/persona-vectors.pdf">paper</A>{" "}
           on steering LLM personalities with persona vectors
           (AAAI&nbsp;2026 workshop), and built{" "}
