@@ -127,7 +127,7 @@ export default function Home() {
             practice,
           </span>{" "}
           and I&rsquo;m working my way toward physical AI through diffusion
-          policies and VLAs.
+          policies, VLAs, and WAMs.
         </p>
 
         {/*
