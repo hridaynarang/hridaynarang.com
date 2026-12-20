@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 const projects = [
   {
     href: "/projects/tictactoe",
-    title: "Teaching an MLP tic-tac-toe with RL",
-    blurb: "REINFORCE, A2C, PPO and GRPO on the same tiny network. Play each one at any point in training.",
+    title: "Tic-Tac-Toe",
+    blurb: "Policy gradient algorithms",
   },
 ];
 

@@ -13,12 +13,11 @@ npm run build   # every route is prerendered static
 
 Both tabs sit inside the same ruled rectangle, **`components/frame.tsx`**: side
 rails that run the full height of the window, an inset box with a registration
-cross at every corner where two lines meet, the ABOUT / WRITING tab strip on
+cross at every corner where two lines meet, the ABOUT / WRITING / PROJECTS tab strip on
 top, and the Atlanta clock in the footer. Every route renders inside `Frame`,
 so the lines never move between pages.
 
-The tab labels always reserve space for their brackets and only hide them on
-the inactive tab, so switching tabs doesn't shift either label.
+The active tab is underlined; the others are grey.
 
 ## About
 
@@ -64,6 +63,15 @@ Posts live in **`lib/writing.ts`**, newest first:
 The first paragraph doubles as the description in search results and link
 previews. Paragraphs are plain strings, so links or emphasis inside a post
 would need a richer format.
+
+## Projects
+
+**`app/projects/page.tsx`** lists projects. **`app/projects/tictactoe/`** is the
+tic-tac-toe RL demo: the front page compares all four methods and lets you play
+each one (`components/tictactoe-lab.tsx`); each method has its own page at
+`/projects/tictactoe/[method]`, with its content in `lib/tictactoe-methods.tsx`.
+The models come from `scripts/tictactoe/train.py` (PyTorch), which writes
+`public/tictactoe/models.json`.
 
 ## Type
 

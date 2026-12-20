@@ -47,7 +47,7 @@ export function Frame({
         <Cross className="-bottom-2 -left-2" />
         <Cross className="-bottom-2 -right-2" />
 
-        <nav className="relative flex gap-2 border-b border-line px-6 py-3 font-mono text-[13px] tracking-wider uppercase sm:px-10">
+        <nav className="relative flex gap-6 border-b border-line px-6 py-3 font-mono text-[13px] tracking-wider uppercase sm:px-10">
           <Cross className="-bottom-2 -left-2" />
           <Cross className="-bottom-2 -right-2" />
           {TABS.map((tab) => {
@@ -57,23 +57,13 @@ export function Frame({
                 key={tab.key}
                 href={tab.href}
                 aria-current={current ? "page" : undefined}
-                className={`whitespace-pre ${
+                className={`underline-offset-[6px] ${
                   current
-                    ? "text-fg"
-                    : "text-faint transition-colors hover:text-fg"
+                    ? "text-fg underline decoration-fg decoration-1"
+                    : "text-faint decoration-transparent transition-colors hover:text-fg"
                 }`}
               >
-                {/*
-                  The brackets are always laid out and only hidden on the
-                  inactive tab, so switching tabs never shifts a label.
-                */}
-                <span aria-hidden className={current ? "" : "invisible"}>
-                  {"[ "}
-                </span>
                 {tab.label}
-                <span aria-hidden className={current ? "" : "invisible"}>
-                  {" ]"}
-                </span>
               </Link>
             );
           })}

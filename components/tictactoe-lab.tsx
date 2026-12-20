@@ -1,17 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 
 /**
  * Play the trained tic-tac-toe agents. Weights come from
  * scripts/tictactoe/train.py (public/tictactoe/models.json); the forward
- * pass of the 9 -> 64 -> 64 -> 9 network runs here in the browser.
+ * pass of the 9 -> 32 -> 32 -> 9 network runs here in the browser.
  */
 
 type Method = "reinforce" | "a2c" | "ppo" | "grpo";
 type Layer = { W: Float32Array; b: Float32Array; rows: number; cols: number };
 type Model = Layer[];
 type Data = {
+  hidden: number;
   checkpoints: number[];
   methods: Record<Method, { curve: [number, number][]; weights: Record<string, Record<string, string>> }>;
 };
@@ -41,11 +43,11 @@ function decode(s: string) {
   return new Float32Array(bytes.buffer);
 }
 
-function toModel(w: Record<string, string>): Model {
+function toModel(w: Record<string, string>, hidden: number): Model {
   const shapes: [string, string, number, number][] = [
-    ["W1", "b1", 9, 64],
-    ["W2", "b2", 64, 64],
-    ["Wp", "bp", 64, 9],
+    ["W1", "b1", 9, hidden],
+    ["W2", "b2", hidden, hidden],
+    ["Wp", "bp", hidden, 9],
   ];
   return shapes.map(([W, b, rows, cols]) => ({ W: decode(w[W]), b: decode(w[b]), rows, cols }));
 }
@@ -97,7 +99,7 @@ export function TicTacToeLab() {
   const games = checkpoints[stage];
 
   const model = useMemo(
-    () => (data ? toModel(data.methods[method].weights[String(games)]) : null),
+    () => (data ? toModel(data.methods[method].weights[String(games)], data.hidden) : null),
     [data, method, games],
   );
 
@@ -157,7 +159,7 @@ export function TicTacToeLab() {
   const winRate = curve.find(([g]) => g === games)?.[1];
 
   const status =
-    result === 1 ? "The model wins." : result === -1 ? "You win." : result === 0 ? "Draw." : modelTurn ? "Model is thinking…" : "Your move. You’re O.";
+    result === 1 ? "The model wins." : result === -1 ? "You win." : result === 0 ? "Draw." : modelTurn ? "Model to move." : "Your move. You are O.";
 
   return (
     <div className="flex flex-col gap-6">
@@ -175,6 +177,12 @@ export function TicTacToeLab() {
           value={String(stage)}
           onChange={(k) => choose({ stage: Number(k) })}
         />
+        <Link
+          href={`/projects/tictactoe/${method}`}
+          className="self-start underline decoration-faint/50 underline-offset-[6px] transition-colors hover:decoration-fg"
+        >
+          How {METHODS.find((m) => m.key === method)?.label} works →
+        </Link>
       </div>
 
       <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
@@ -221,9 +229,9 @@ export function TicTacToeLab() {
         {/* Curve */}
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <p className="text-[15px] text-muted">
-            Shading shows where the model would play next. At this stage it beats a random player{" "}
+            Shading is the model&apos;s probability for each square. At this checkpoint it wins{" "}
             <span className="text-fg tabular-nums">{winRate !== undefined ? `${Math.round(winRate * 100)}%` : "…"}</span> of
-            the time.
+            games against a random player.
           </p>
           {data && <Curves data={data} method={method} games={games} />}
         </div>
@@ -246,7 +254,7 @@ function Segmented({
   return (
     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
       <span className="w-24 shrink-0 text-faint">{label}</span>
-      <div className="flex flex-wrap gap-x-3 gap-y-1" role="radiogroup" aria-label={label}>
+      <div className="flex flex-wrap gap-x-5 gap-y-1" role="radiogroup" aria-label={label}>
         {options.map((o) => {
           const on = o.key === value;
           return (
@@ -256,11 +264,9 @@ function Segmented({
               role="radio"
               aria-checked={on}
               onClick={() => onChange(o.key)}
-              className={`whitespace-pre ${on ? "text-fg" : "text-faint transition-colors hover:text-fg"}`}
+              className={`underline-offset-[6px] ${on ? "text-fg underline decoration-fg decoration-1" : "text-faint transition-colors hover:text-fg"}`}
             >
-              <span aria-hidden className={on ? "" : "invisible"}>{"[ "}</span>
               {o.label}
-              <span aria-hidden className={on ? "" : "invisible"}>{" ]"}</span>
             </button>
           );
         })}
