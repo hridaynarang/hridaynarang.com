@@ -20,6 +20,7 @@ export function Cross({ className }: { className: string }) {
 const TABS = [
   { key: "about", label: "About", href: "/" },
   { key: "writing", label: "Writing", href: "/writing" },
+  { key: "projects", label: "Projects", href: "/projects" },
 ] as const;
 
 export type Tab = (typeof TABS)[number]["key"];
