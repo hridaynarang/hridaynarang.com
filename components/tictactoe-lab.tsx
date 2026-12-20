@@ -82,7 +82,7 @@ const fmtGames = (g: number) => (g === 0 ? "0" : `${Math.round(g / 1024)}k`);
 export function TicTacToeLab() {
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
-  const [method, setMethod] = useState<Method>("ppo");
+  const [method, setMethod] = useState<Method>("reinforce");
   const [stage, setStage] = useState(0);
   const [board, setBoard] = useState<number[]>(Array(9).fill(0));
   const [tally, setTally] = useState({ model: 0, you: 0, draw: 0 });
