@@ -52,13 +52,13 @@ export default function TicTacToe() {
             The agent you can play above practiced against two opponents, a random player in half of its games and a perfect player in the other half. To see what each half adds, I also trained all four methods against each opponent on its own.
           </p>
           <p>
-            Practicing only against a random opponent taught the agent to win. A random player leaves wins open all the time, so the agent often earned the +1 for a win and learned to take them. The models won 95 to 98% of games against a random player, but lost 47 to 79% against a perfect one, because a random opponent almost never punishes a missed block with a −1.
+            Against a random opponent, the +1 reward for a win is common, so the policy gradient mostly pushes up moves that lead to wins. The models won 95 to 98% of games against a random player but lost 47 to 79% against a perfect one. A random opponent rarely exploits an unblocked threat, so states where the agent fails to block almost never produce a −1, and the policy gets no gradient telling it to defend.
           </p>
           <p>
-            Practicing only against a perfect opponent did the opposite. Against perfect play the best the agent can earn is 0 for a draw, so the only thing it learns is to avoid the −1 for losing. The models almost never lost to perfect play, but won only 57 to 69% against a random player, barely more than the 58% a random X wins. A perfect opponent never leaves a win open, so the agent never earned a +1, and once it stopped losing, every game was a draw worth 0 and learning stopped.
+            Against a perfect opponent, the best possible return is 0, so the only learning signal is the gap between a draw (0) and a loss (−1). The policy learns to avoid losing, and the models almost never lost to perfect play, but won only 57 to 69% against a random player, barely above the 58% a random X wins. A perfect opponent never lets the game reach a state where the agent can win, so a +1 never appears in training. Once the policy stops losing, every return is 0, every advantage is 0, and the gradient vanishes.
           </p>
           <p>
-            Practicing against both gave the agent both skills, since the random games reward it for winning and the perfect games punish it for losing. The models won 93 to 96% of games against a random player and lost under 1% against a perfect one.
+            Mixing the two opponents covers both cases. The random games supply the +1 rewards that teach the policy to win, and the perfect games supply the −1 rewards that teach it to block. The models won 93 to 96% of games against a random player and lost under 1% against a perfect one.
           </p>
         </section>
 
