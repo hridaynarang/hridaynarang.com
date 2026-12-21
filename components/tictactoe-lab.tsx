@@ -162,79 +162,80 @@ export function TicTacToeLab() {
     result === 1 ? "The model wins." : result === -1 ? "You win." : result === 0 ? "Draw." : modelTurn ? "Model to move." : "Your move. You are O.";
 
   return (
-    <div className="flex flex-col gap-6">
-      {/* Controls */}
-      <div className="flex flex-col gap-3 font-mono text-[13px] tracking-wider uppercase">
-        <Segmented
-          label="Method"
-          options={METHODS.map((m) => ({ key: m.key, label: m.label }))}
-          value={method}
-          onChange={(k) => choose({ method: k as Method })}
-        />
-        <Segmented
-          label="Trained on"
-          options={checkpoints.map((g, i) => ({ key: String(i), label: `${fmtGames(g)} games` }))}
-          value={String(stage)}
-          onChange={(k) => choose({ stage: Number(k) })}
-        />
+    <div className="grid gap-8 sm:grid-cols-[18rem_minmax(0,1fr)] sm:gap-10">
+      {/* Board */}
+      <div className="flex flex-col gap-3">
+        <div className="grid w-full max-w-[18rem] grid-cols-3 border-l border-t border-fg" role="grid" aria-label="Tic-tac-toe board">
+          {board.map((v, i) => {
+            const p = probs?.[i] ?? 0;
+            return (
+              <button
+                key={i}
+                type="button"
+                onClick={() => play(i)}
+                disabled={v !== 0 || modelTurn || result !== null}
+                aria-label={v === 1 ? "X" : v === -1 ? "O" : `Empty square ${i + 1}, model ${Math.round(p * 100)}%`}
+                className="relative flex aspect-square items-center justify-center border-r border-b border-fg text-4xl font-medium focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-fg enabled:hover:bg-line/60"
+                style={v === 0 && probs ? { backgroundColor: `rgba(10,10,10,${(p * 0.55).toFixed(3)})` } : undefined}
+              >
+                {v === 1 ? "X" : v === -1 ? "O" : null}
+                {v === 0 && probs && (
+                  <span className={`absolute bottom-1 right-1.5 font-mono text-[11px] tabular-nums ${p > 0.6 ? "text-paper" : "text-muted"}`}>
+                    {Math.round(p * 100)}%
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+        <p className="text-[13px] text-faint">Shading is the model&apos;s probability for each square.</p>
+        <p className="mt-1 text-[15px]" aria-live="polite">{status}</p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <button
+            type="button"
+            onClick={newGame}
+            className="whitespace-nowrap border border-fg px-3 py-1.5 font-mono text-[13px] tracking-wider uppercase transition-colors hover:bg-fg hover:text-paper"
+          >
+            New game
+          </button>
+          <span className="whitespace-nowrap font-mono text-[13px] tabular-nums text-muted">
+            Model {tally.model} · You {tally.you} · Draw {tally.draw}
+          </span>
+        </div>
+      </div>
+
+      {/* Controls and results */}
+      <div className="flex min-w-0 flex-col gap-5">
+        <div className="flex flex-col gap-4 font-mono text-[13px] tracking-wider uppercase">
+          <Segmented
+            label="Method"
+            options={METHODS.map((m) => ({ key: m.key, label: m.label }))}
+            value={method}
+            onChange={(k) => choose({ method: k as Method })}
+          />
+          <Segmented
+            label="Games trained"
+            options={checkpoints.map((g, i) => ({ key: String(i), label: fmtGames(g) }))}
+            value={String(stage)}
+            onChange={(k) => choose({ stage: Number(k) })}
+          />
+        </div>
+
+        <div className="flex flex-col gap-0.5 border-t border-line pt-4">
+          <span className="text-3xl font-medium tracking-tight tabular-nums">
+            {winRate !== undefined ? `${Math.round(winRate * 100)}%` : "…"}
+          </span>
+          <span className="text-[13px] text-muted">of games won against a random player</span>
+        </div>
+
+        {data && <Curves data={data} method={method} games={games} />}
+
         <Link
           href={`/projects/tictactoe/${method}`}
-          className="self-start underline decoration-faint/50 underline-offset-[6px] transition-colors hover:decoration-fg"
+          className="self-start font-mono text-[13px] tracking-wider uppercase underline decoration-faint/50 underline-offset-[6px] transition-colors hover:decoration-fg"
         >
           How {METHODS.find((m) => m.key === method)?.label} works →
         </Link>
-      </div>
-
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-        {/* Board */}
-        <div className="flex flex-col gap-3">
-          <div className="grid w-[15.5rem] grid-cols-3 border-l border-t border-fg" role="grid" aria-label="Tic-tac-toe board">
-            {board.map((v, i) => {
-              const p = probs?.[i] ?? 0;
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => play(i)}
-                  disabled={v !== 0 || modelTurn || result !== null}
-                  aria-label={v === 1 ? "X" : v === -1 ? "O" : `Empty square ${i + 1}, model ${Math.round(p * 100)}%`}
-                  className="relative flex aspect-square items-center justify-center border-r border-b border-fg text-3xl font-medium focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-fg enabled:hover:bg-line/60"
-                  style={v === 0 && probs ? { backgroundColor: `rgba(10,10,10,${(p * 0.55).toFixed(3)})` } : undefined}
-                >
-                  {v === 1 ? "X" : v === -1 ? "O" : null}
-                  {v === 0 && probs && (
-                    <span className={`absolute bottom-1 right-1.5 font-mono text-[11px] tabular-nums ${p > 0.6 ? "text-paper" : "text-muted"}`}>
-                      {Math.round(p * 100)}%
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-          <p className="text-[15px]" aria-live="polite">{status}</p>
-          <div className="flex items-center gap-4">
-            <button
-              type="button"
-              onClick={newGame}
-              className="border border-fg px-3 py-1.5 font-mono text-[13px] tracking-wider uppercase transition-colors hover:bg-fg hover:text-paper"
-            >
-              New game
-            </button>
-            <span className="font-mono text-[13px] tabular-nums text-muted">
-              Model {tally.model} · You {tally.you} · Draw {tally.draw}
-            </span>
-          </div>
-        </div>
-
-        {/* Curve */}
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <p className="text-[15px] text-muted">
-            Shading is the model&apos;s probability for each square. At this checkpoint it wins{" "}
-            <span className="text-fg tabular-nums">{winRate !== undefined ? `${Math.round(winRate * 100)}%` : "…"}</span> of
-            games against a random player.
-          </p>
-          {data && <Curves data={data} method={method} games={games} />}
-        </div>
       </div>
     </div>
   );
@@ -252,8 +253,8 @@ function Segmented({
   onChange: (key: string) => void;
 }) {
   return (
-    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-      <span className="w-24 shrink-0 text-faint">{label}</span>
+    <div className="flex flex-col gap-1.5">
+      <span className="text-[11px] text-faint">{label}</span>
       <div className="flex flex-wrap gap-x-5 gap-y-1" role="radiogroup" aria-label={label}>
         {options.map((o) => {
           const on = o.key === value;

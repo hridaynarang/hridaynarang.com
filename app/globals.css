@@ -16,6 +16,9 @@ html {
 }
 
 body {
+  /* The frame's corner crosses sit just outside its edges; on narrow screens
+     that is past the viewport, so clip them instead of allowing sideways scroll. */
+  overflow-x: clip;
   background-color: var(--color-paper);
   color: var(--color-fg);
   font-family: var(--font-sans);

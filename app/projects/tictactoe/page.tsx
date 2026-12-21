@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Frame } from "@/components/frame";
 import { serif } from "@/app/writing/serif";
 import { Eq, M } from "@/components/eq";
+import Link from "next/link";
 import { TicTacToeLab } from "@/components/tictactoe-lab";
+import { methods } from "@/lib/tictactoe-methods";
 
 const DESCRIPTION =
   "An MLP learns tic-tac-toe from wins and losses alone, trained four ways: REINFORCE, A2C, PPO and GRPO.";
@@ -97,6 +99,26 @@ export default function TicTacToe() {
             </a>
             .
           </p>
+        </section>
+
+        <section className="flex flex-col gap-3 border-t border-line pt-8">
+          <h2 className="text-lg font-medium tracking-tight">The methods</h2>
+          <ul className="flex flex-col">
+            {methods.map((m) => (
+              <li key={m.slug} className="border-b border-line">
+                <Link
+                  href={`/projects/tictactoe/${m.slug}`}
+                  className="group flex items-baseline justify-between gap-4 py-3"
+                >
+                  <span className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
+                    <span className="w-28 font-mono text-[13px] tracking-wider uppercase">{m.name}</span>
+                    <span className="text-[15px] text-muted transition-colors group-hover:text-fg">{m.full}</span>
+                  </span>
+                  <span aria-hidden className="text-faint transition-colors group-hover:text-fg">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
       </article>
