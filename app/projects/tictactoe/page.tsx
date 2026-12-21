@@ -52,13 +52,13 @@ export default function TicTacToe() {
             The agent you can play above practiced against two opponents, a random player in half of its games and a perfect player in the other half. To see what each half adds, I also trained all four methods against each opponent on its own.
           </p>
           <p>
-            Practicing only against a random opponent taught the agent to win, since a random player leaves wins open all the time. The models won 95 to 98% of games against a random player, but lost 47 to 79% against a perfect one, because a random opponent almost never punishes a missed block.
+            Practicing only against a random opponent taught the agent to win. A random player leaves wins open all the time, so the agent often earned the +1 for a win and learned to take them. The models won 95 to 98% of games against a random player, but lost 47 to 79% against a perfect one, because a random opponent almost never punishes a missed block with a −1.
           </p>
           <p>
-            Practicing only against a perfect opponent did the opposite. The models almost never lost to perfect play, but won only 57 to 69% against a random player, barely more than the 58% a random X wins. A perfect opponent never leaves a win open, so winning was never rewarded, and once the agent stopped losing, every game was a draw worth 0 and learning stopped.
+            Practicing only against a perfect opponent did the opposite. Against perfect play the best the agent can earn is 0 for a draw, so the only thing it learns is to avoid the −1 for losing. The models almost never lost to perfect play, but won only 57 to 69% against a random player, barely more than the 58% a random X wins. A perfect opponent never leaves a win open, so the agent never earned a +1, and once it stopped losing, every game was a draw worth 0 and learning stopped.
           </p>
           <p>
-            Practicing against both gave the agent both skills. The models won 93 to 96% of games against a random player and lost under 1% against a perfect one.
+            Practicing against both gave the agent both skills, since the random games reward it for winning and the perfect games punish it for losing. The models won 93 to 96% of games against a random player and lost under 1% against a perfect one.
           </p>
         </section>
 
