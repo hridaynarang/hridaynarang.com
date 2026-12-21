@@ -80,14 +80,12 @@ export default async function MethodPage({
         <section className="flex flex-col gap-3">
           <h2 className="font-mono text-[12px] tracking-wider text-faint uppercase">
             In{" "}
-            <a
-              href="https://github.com/hridaynarang/hridaynarang.com/blob/main/scripts/tictactoe/train.py"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/projects/tictactoe/code"
               className={link}
             >
               train.py
-            </a>
+            </Link>
           </h2>
           <pre className="overflow-x-auto border border-line px-4 py-3 font-mono text-[12px] leading-relaxed">
             <code>{m.code}</code>

@@ -89,14 +89,12 @@ export default function TicTacToe() {
           </Eq>
           <p>
             The policy has 1,673 parameters, takes up about 7 KB, and runs entirely in your browser in TypeScript, with no server or ML framework. A2C and PPO also train a one-number output for the critic <M>V</M>(<M>s</M>), which the browser doesn’t need. Training was done in{" "}
-            <a
-              href="https://github.com/hridaynarang/hridaynarang.com/blob/main/scripts/tictactoe/train.py"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/projects/tictactoe/code"
               className="underline decoration-faint/50 underline-offset-[3px] transition-colors hover:text-fg hover:decoration-fg"
             >
               PyTorch
-            </a>
+            </Link>
             .
           </p>
         </section>

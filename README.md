@@ -70,8 +70,9 @@ would need a richer format.
 tic-tac-toe RL demo: the front page compares all four methods and lets you play
 each one (`components/tictactoe-lab.tsx`); each method has its own page at
 `/projects/tictactoe/[method]`, with its content in `lib/tictactoe-methods.tsx`.
-The models come from `scripts/tictactoe/train.py` (PyTorch), which writes
-`public/tictactoe/models.json`.
+`scripts/tictactoe/train.py` is the PyTorch training code (shown at
+`/projects/tictactoe/code`); `scripts/tictactoe/export.py` runs it for all four
+methods and writes `public/tictactoe/models.json`.
 
 ## Type
 

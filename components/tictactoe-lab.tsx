@@ -43,13 +43,14 @@ function decode(s: string) {
   return new Float32Array(bytes.buffer);
 }
 
+/** PyTorch state_dict tensors: each Linear weight is stored as (out, in). */
 function toModel(w: Record<string, string>, hidden: number): Model {
-  const shapes: [string, string, number, number][] = [
-    ["W1", "b1", 9, hidden],
-    ["W2", "b2", hidden, hidden],
-    ["Wp", "bp", hidden, 9],
+  const layers: [string, number, number][] = [
+    ["body.0", 9, hidden],
+    ["body.2", hidden, hidden],
+    ["policy_head", hidden, 9],
   ];
-  return shapes.map(([W, b, rows, cols]) => ({ W: decode(w[W]), b: decode(w[b]), rows, cols }));
+  return layers.map(([name, rows, cols]) => ({ W: decode(w[`${name}.weight`]), b: decode(w[`${name}.bias`]), rows, cols }));
 }
 
 /** Move probabilities for X on this board. Taken squares get 0. */
@@ -59,7 +60,7 @@ function policy(model: Model, board: number[]): number[] {
     const out = new Array(layer.cols).fill(0);
     for (let c = 0; c < layer.cols; c++) {
       let s = layer.b[c];
-      for (let r = 0; r < layer.rows; r++) s += x[r] * layer.W[r * layer.cols + c];
+      for (let r = 0; r < layer.rows; r++) s += x[r] * layer.W[c * layer.rows + r];
       out[c] = i < model.length - 1 ? Math.max(s, 0) : s;
     }
     x = out;
