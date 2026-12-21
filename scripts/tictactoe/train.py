@@ -2,8 +2,8 @@
 Trains a tic-tac-toe policy with REINFORCE, A2C, PPO or GRPO.
 
 A 9 -> 32 -> 32 -> 9 MLP (plus a 1-number value head for the methods that
-use a critic) plays X against a random O and learns only from the result:
-win +1, draw 0, loss -1.
+use a critic) plays X against an O that is perfect half the time and random
+the other half. It learns only from the result: win +1, draw 0, loss -1.
 
     pip install torch
     python scripts/tictactoe/train.py
@@ -11,6 +11,7 @@ win +1, draw 0, loss -1.
 export.py runs this for the site and saves the weights the page uses.
 """
 import random
+from functools import lru_cache
 
 import torch
 import torch.nn as nn
@@ -34,6 +35,22 @@ def winner(board):
 
 def random_player(board):
     return random.choice([i for i in range(9) if board[i] == 0])
+
+
+@lru_cache(maxsize=None)
+def value(board, player):
+    """Best result `player` can force with `player` to move: +1, 0 or -1."""
+    w = winner(board)
+    if w is not None:
+        return w * player
+    return max(-value(board[:i] + (player,) + board[i + 1:], -player) for i in range(9) if board[i] == 0)
+
+
+def perfect_player(board):
+    """Minimax O: a random move among the best ones, so games vary."""
+    b = tuple(board)
+    scores = {i: -value(b[:i] + (-1,) + b[i + 1:], 1) for i in range(9) if b[i] == 0}
+    return random.choice([i for i, s in scores.items() if s == max(scores.values())])
 
 
 # ---------------------------------------------------------------- network
@@ -63,8 +80,8 @@ class ActorCritic(nn.Module):
 
 
 @torch.no_grad()
-def play(net):
-    """Agent is X vs a random O. Returns boards, moves, old log-probs, values, result."""
+def play(net, opponent=random_player):
+    """Agent is X vs `opponent` as O. Returns boards, moves, old log-probs, values, result."""
     board = [0] * 9
     boards, moves, log_probs, values = [], [], [], []
     player = 1
@@ -79,7 +96,7 @@ def play(net):
             values.append(value[0])
             move = move.item()
         else:
-            move = random_player(board)
+            move = opponent(board)
         board[move] = player
         player = -player
     return boards, moves, log_probs, values, winner(board)
@@ -87,6 +104,21 @@ def play(net):
 
 def win_rate(net, games=500):
     return sum(play(net)[4] == 1 for _ in range(games)) / games
+
+
+@torch.no_grad()
+def losing_lines(net):
+    """Plays the agent's top move against every possible O reply and counts lost games. 0 = it never loses."""
+    def walk(board, player):
+        w = winner(board)
+        if w is not None:
+            return int(w == -1)
+        if player == 1:
+            moves = [net(torch.tensor([board], dtype=torch.float32))[0][0].argmax().item()]
+        else:
+            moves = [i for i in range(9) if board[i] == 0]
+        return sum(walk(board[:i] + [player] + board[i + 1:], -player) for i in moves)
+    return walk([0] * 9, 1)
 
 
 # ---------------------------------------------------------------- advantages
@@ -145,7 +177,9 @@ def train(method, games=65536, batch=32, lr=1e-3, seed=0, on_batch=None):
         on_batch(net, played)
     while played < games:
         # 1. Play a batch of games with the current policy
-        batch_games = [play(net) for _ in range(batch)]
+        # Each group of 16 shares an opponent, so GRPO compares like with like.
+        batch_games = [g for opp in random.choices([perfect_player, random_player], k=batch // 16)
+                       for g in [play(net, opp) for _ in range(16)]]
         played += batch
 
         boards = torch.tensor([b for g in batch_games for b in g[0]], dtype=torch.float32)
@@ -181,4 +215,4 @@ def train(method, games=65536, batch=32, lr=1e-3, seed=0, on_batch=None):
 if __name__ == "__main__":
     for method in METHODS:
         net = train(method)
-        print(f"{method:9s} win rate vs random: {win_rate(net):.2f}")
+        print(f"{method:9s} win rate vs random: {win_rate(net):.2f}, lost games out of every line: {losing_lines(net)}")

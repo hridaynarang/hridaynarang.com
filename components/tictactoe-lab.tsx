@@ -15,7 +15,7 @@ type Model = Layer[];
 type Data = {
   hidden: number;
   checkpoints: number[];
-  methods: Record<Method, { curve: [number, number][]; weights: Record<string, Record<string, string>> }>;
+  methods: Record<Method, { curve: [number, number][]; weights: Record<string, Record<string, string>>; losing: Record<string, number> }>;
 };
 
 const METHODS: { key: Method; label: string }[] = [
@@ -72,12 +72,6 @@ function policy(model: Model, board: number[]): number[] {
   return e.map((v) => v / sum);
 }
 
-function sample(p: number[]) {
-  let r = Math.random();
-  for (let i = 0; i < p.length; i++) if ((r -= p[i]) <= 0 && p[i] > 0) return i;
-  return p.findIndex((v) => v > 0);
-}
-
 const fmtGames = (g: number) => (g === 0 ? "0" : `${Math.round(g / 1024)}k`);
 
 export function TicTacToeLab() {
@@ -129,7 +123,8 @@ export function TicTacToeLab() {
     if (!model || !modelTurn) return;
     timer.current = setTimeout(() => {
       const next = [...board];
-      next[sample(policy(model, board))] = 1;
+      const p = policy(model, board);
+      next[p.indexOf(Math.max(...p))] = 1; // always its top move
       setBoard(next);
       record(next);
     }, 700);
@@ -158,6 +153,7 @@ export function TicTacToeLab() {
 
   const curve = data?.methods[method].curve ?? [];
   const winRate = curve.find(([g]) => g === games)?.[1];
+  const losing = data?.methods[method].losing[String(games)];
 
   const status =
     result === 1 ? "The model wins." : result === -1 ? "You win." : result === 0 ? "Draw." : modelTurn ? "Model to move." : "Your move. You are O.";
@@ -227,6 +223,11 @@ export function TicTacToeLab() {
             {winRate !== undefined ? `${Math.round(winRate * 100)}%` : "…"}
           </span>
           <span className="text-[13px] text-muted">of games won against a random player</span>
+          {losing !== undefined && (
+            <span className="mt-2 text-[13px] text-fg">
+              {losing === 0 ? "Never loses, checked against every possible game" : `Can be beaten ${losing} ways`}
+            </span>
+          )}
         </div>
 
         {data && <Curves data={data} method={method} games={games} />}
