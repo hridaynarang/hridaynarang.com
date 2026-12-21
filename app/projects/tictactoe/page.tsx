@@ -49,7 +49,7 @@ export default function TicTacToe() {
             PPO and GRPO learned the fastest, because they train on each batch of games four times instead of once. After 4,096 games, they won 88% and 85% of games against a random player, while REINFORCE and A2C won 58% and 67%.
           </p>
           <p>
-            All four learned never to lose. Half of their practice games were against a perfect opponent, which wins whenever the agent leaves a threat open, so leaving one always cost a game. To check it, I played each trained model’s top move against every possible sequence of O’s moves, and none of them lost a single game. PPO and GRPO got there after 16,384 games, and REINFORCE and A2C after 65,536.
+            Who the agent practices against mattered as much as the algorithm. Trained only against a random opponent, the final models lost 47 to 79% of their games against a perfect player, because a random opponent almost never punishes a missed block. Playing half their practice games against a perfect opponent instead brought that under 1% for all four methods, with nothing else changed.
           </p>
         </section>
 

@@ -106,21 +106,6 @@ def win_rate(net, games=500):
     return sum(play(net)[4] == 1 for _ in range(games)) / games
 
 
-@torch.no_grad()
-def losing_lines(net):
-    """Plays the agent's top move against every possible O reply and counts lost games. 0 = it never loses."""
-    def walk(board, player):
-        w = winner(board)
-        if w is not None:
-            return int(w == -1)
-        if player == 1:
-            moves = [net(torch.tensor([board], dtype=torch.float32))[0][0].argmax().item()]
-        else:
-            moves = [i for i in range(9) if board[i] == 0]
-        return sum(walk(board[:i] + [player] + board[i + 1:], -player) for i in moves)
-    return walk([0] * 9, 1)
-
-
 # ---------------------------------------------------------------- advantages
 
 
@@ -215,4 +200,4 @@ def train(method, games=65536, batch=32, lr=1e-3, seed=0, on_batch=None):
 if __name__ == "__main__":
     for method in METHODS:
         net = train(method)
-        print(f"{method:9s} win rate vs random: {win_rate(net):.2f}, lost games out of every line: {losing_lines(net)}")
+        print(f"{method:9s} win rate vs random: {win_rate(net):.2f}")
