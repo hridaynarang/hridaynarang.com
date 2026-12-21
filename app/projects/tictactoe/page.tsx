@@ -49,7 +49,7 @@ export default function TicTacToe() {
             PPO and GRPO learned the fastest, because they train on each batch of games four times instead of once. After 4,096 games, they won 88% and 85% of games against a random player, while REINFORCE and A2C won 58% and 67%.
           </p>
           <p>
-            What the agent practices against mattered as much as the algorithm. I trained all four methods against three kinds of opponent, and each one taught a different skill.
+            The agent you can play above practiced against two opponents, a random player in half of its games and a perfect player in the other half. To see what each half adds, I also trained all four methods against each opponent on its own.
           </p>
           <p>
             Practicing only against a random opponent taught the agent to win, since a random player leaves wins open all the time. The models won 95 to 98% of games against a random player, but lost 47 to 79% against a perfect one, because a random opponent almost never punishes a missed block.
@@ -58,7 +58,7 @@ export default function TicTacToe() {
             Practicing only against a perfect opponent did the opposite. The models almost never lost to perfect play, but won only 57 to 69% against a random player, barely more than the 58% a random X wins. A perfect opponent never leaves a win open, so winning was never rewarded, and once the agent stopped losing, every game was a draw worth 0 and learning stopped.
           </p>
           <p>
-            Splitting practice evenly between the two gave both skills. The models won 93 to 96% of games against a random player and lost under 1% against a perfect one. That is the version you can play above.
+            Practicing against both gave the agent both skills. The models won 93 to 96% of games against a random player and lost under 1% against a perfect one.
           </p>
         </section>
 
@@ -78,7 +78,7 @@ export default function TicTacToe() {
             <i>R</i> ∈ {"{"}+1, 0, −1{"}"}
           </Eq>
           <p>
-            Each method raises the probability of moves with a positive advantage <M>A</M> and lowers the rest. They differ in how they compute <M>A</M> and how many steps they take on each batch of 32 games.
+            Each method raises the probability of moves with a positive advantage <M>A</M> and lowers the rest. They differ in how they compute <M>A</M> and how many steps they take on each batch of 32 games, half against a random player and half against a perfect one.
           </p>
           <Eq>
             ∇<i>J</i> = 𝔼[ ∇ log <i>π</i><sub>θ</sub>(<i>a</i> | <i>s</i>) · <i>A</i> ]
